@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project structure
+
+- All portfolio copy, links and lists live in `src/lib/portfolio-data.ts`; section components in `src/components/portfolio/` only render it. Why: content changes stay in one file and never require touching layout code.
+- A link field in that data file is optional and its button renders only when the field is set. Why: the owner forbids placeholder or invented links.
+- The site is dark-only: palette tokens sit in `:root` in `src/styles.css`, with no `.dark` block. Why: the owner specified a single dark navy look.
